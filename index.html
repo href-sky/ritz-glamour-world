@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ritz Glamour World — luxury jewelry for men and women. Shop necklaces, earrings, bracelets and more. Delivered across Nigeria.">
+  <meta property="og:title" content="RITZ GLAMOUR WORLD">
+  <meta property="og:description" content="Ritz Glamour World — luxury jewelry for men and women. Shop necklaces, earrings, bracelets and more.">
+  <meta property="og:image" content="rgw%20assets/logoRGW.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <title>RITZ GLAMOUR WORLD</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+
+    <nav class="nav-pill">
+      <button class="nav-close" aria-label="Close navigation">&times;</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  
+  <main>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h3>Jewellery Maison</h3>
+        <h1>Own the <span>spotlight</span></h1>
+        <p>Discover statement pieces designed to glow softly, layer beautifully, and turn everyday dressing into a polished ritual.</p>
+        <div class="btn-container">
+          <a href="men.html" class="btn-primary">Shop Men</a>
+          <a href="women.html" class="btn-primary">Shop Women</a>
+        </div>
+      </div>
+
+      <div class="hero-slider" aria-label="Featured jewelry highlights">
+       
+        <div class="hero-slide">
+          <img src="male-hero.jpg" alt="Editorial portrait with elegant jewelry styling" width="900" height="830" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="hero-spotlight.jpg" alt="Model wearing layered luxury jewelry" width="1118" height="1400" decoding="async">
+        </div>
+        <div class="hero-slide">
+          <img src="female2-hero.jpg" alt="Gold necklace detail shot" width="786" height="1268" decoding="async">
+        </div>
+
+        <div class="hero-slider-nav" aria-label="Hero image navigation">
+          <button class="hero-dot" type="button" aria-label="Show slide 1"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 2"></button>
+          <button class="hero-dot" type="button" aria-label="Show slide 3"></button>
+        </div>
+      </div>
+    </section>
+   <hr>
+
+    <section class="category-section">
+      <div class="category-container">
+        <div class="category-card men"></div>
+        <div class="category-card women"></div>
+      </div>
+
+      <div class="category-text">
+        <p>Discover statement pieces designed to glow softly, layer beautifully, and turn everyday dressing into a polished ritual.
+          Premium quality define our timeless pieces.
+        </p>
+        <div class="btn-container btn-center">
+          <a href="men.html" class="btn-primary">Shop Men</a>
+          <a href="women.html" class="btn-primary">Shop Women</a>
+        </div>
+      </div>
+
+      <div class="category-container reversed">
+        <div class="category-card men-alt"></div>
+        <div class="category-card women-alt"></div>
+      </div>
+    </section>
+
+    <section class="daily-staples" id="dailyStaples" aria-labelledby="daily-staples-title">
+      <div class="ds-viewport">
+        <div class="ds-track">
+
+          <!-- STATE 1 · JEWELLERY ARCHIVE -->
+          <div class="ds-panel" id="dsArchive">
+            <div class="ds-archive">
+              <div class="ds-copy">
+                <p class="section-kicker">Everyday Icons</p>
+                <h2 id="daily-staples-title">The Jewellery Archive</h2>
+                <p class="section-copy">Our curated collection of everyday pieces — polished essentials designed to layer easily and carry your look from morning through evening.</p>
+                <span class="ds-cue" aria-hidden="true">Explore the collection</span>
+              </div>
+
+              <figure class="ds-gallery" id="dsGallery">
+                <img src="rgw%20assets/gallery.jpg" alt="The Ritz Glamour World jewellery archive — a tray holding the full collection" width="1024" height="1536" loading="lazy" decoding="async">
+                <div class="ds-shine" aria-hidden="true"><div class="ds-shine-band"></div></div>
+              </figure>
+
+              <div class="ds-arrow-wrap">
+                <button class="ds-arrow" id="dsForward" type="button" aria-label="Open the product explorer">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <span class="ds-arrow-label" aria-hidden="true">Explore</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATE 2 · PRODUCT EXPLORER -->
+          <div class="ds-panel" id="dsExplorer">
+            <div class="ds-explorer">
+              <div class="ds-explorer-head">
+                <button class="ds-back" id="dsBack" type="button" aria-label="Back to the jewellery archive">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </button>
+                <div>
+                  <h2>Browse the staples</h2>
+                  <p>Swipe a row, or let it drift. Tap any piece for details.</p>
+                </div>
+              </div>
+
+              <div class="ds-row" aria-label="Product showcase, row one">
+                <div class="ds-row-track">
+                  <div class="ds-set">
+                    <article class="staple-card ds-card"
+                      data-id="women-leaf-set"
+                      data-title="Feuille Gold Leaf Set"
+                      data-price="₦8,500"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-08-40%202.jpg"
+                      data-desc="A sculptural gold leaf cluster pendant on a fine link chain, paired with matching leaf stud earrings. Organic, botanical, and effortlessly modern.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-08-40%202.jpg" alt="Feuille Gold Leaf Set" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Feuille Leaf Set</h3>
+                        <div class="ds-card-foot">
+                          <data value="8500">₦8,500</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Feuille Gold Leaf Set to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-blue-gem-pearl-choker"
+                      data-title="Royale Pearl &amp; Gem Choker Set"
+                      data-price="₦10,000"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-21-04%202.jpg"
+                      data-desc="A five-strand pearl choker with a bold sapphire-blue square gem centrepiece surrounded by rhinestones and a pearl drop, with matching square gem drop earrings. Regal and utterly commanding.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-21-04%202.jpg" alt="Royale Pearl and Gem Choker Set" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Royale Choker Set</h3>
+                        <div class="ds-card-foot">
+                          <data value="10000">₦10,000</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Royale Pearl and Gem Choker Set to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-shell-set"
+                      data-title="Côte Gold Shell Set"
+                      data-price="₦8,500"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-08-41%205.jpg"
+                      data-desc="A ribbed gold scallop shell pendant on a delicate chain with matching oversized shell clip earrings. Sun, sea, and gold — the ultimate coastal statement piece.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-08-41%205.jpg" alt="Côte Gold Shell Set" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Côte Shell Set</h3>
+                        <div class="ds-card-foot">
+                          <data value="8500">₦8,500</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Côte Gold Shell Set to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-knot-set"
+                      data-title="Tressé Gold Knot Set"
+                      data-price="₦8,500"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-08-41.jpg"
+                      data-desc="A chunky woven-square gold pendant on a link chain with matching oversized knot stud earrings. A statement piece that blends texture and minimalism effortlessly.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-08-41.jpg" alt="Tressé Gold Knot Set" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Tressé Knot Set</h3>
+                        <div class="ds-card-foot">
+                          <data value="8500">₦8,500</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Tressé Gold Knot Set to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ds-row reverse" aria-label="Product showcase, row two">
+                <div class="ds-row-track">
+                  <div class="ds-set">
+                    <article class="staple-card ds-card"
+                      data-id="women-gold-4petal-studs"
+                      data-title="Soleil 4-Petal Gold Studs"
+                      data-price="₦6,500"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-21-05%202.jpg"
+                      data-desc="Chunky four-petal gold flower stud earrings with a textured ribbed surface and a matte gold centre dome. Bold, structural, and completely confident.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-21-05%202.jpg" alt="Soleil 4-Petal Gold Studs" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Soleil 4-Petal Studs</h3>
+                        <div class="ds-card-foot">
+                          <data value="6500">₦6,500</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Soleil 4-Petal Gold Studs to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-red-cabochon"
+                      data-title="Cabochon Statement Earrings — Red"
+                      data-price="₦5,500"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-32-32%202.jpg"
+                      data-desc="Deep red oval cabochon in a sculpted gold branch frame with rhinestone accents. Passionate and powerful.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-32-32%202.jpg" alt="Cabochon Statement Earrings in red" width="1280" height="1280" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Cabochon Earrings</h3>
+                        <div class="ds-card-foot">
+                          <data value="5500">₦5,500</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Cabochon Statement Earrings to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-green-flower-pearl"
+                      data-title="Vert Flower Pearl Drop Earrings"
+                      data-price="₦10,000"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-26-20%202.jpg"
+                      data-desc="A sage green four-petal flower with an orange beaded centre and a white pearl teardrop on a marble-print hexagon stud. Fresh, botanical, and completely unique.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-26-20%202.jpg" alt="Vert Flower Pearl Drop Earrings" width="800" height="800" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Vert Pearl Drops</h3>
+                        <div class="ds-card-foot">
+                          <data value="10000">₦10,000</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Vert Flower Pearl Drop Earrings to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="staple-card ds-card"
+                      data-id="women-mint-sunflower-studs"
+                      data-title="Soleil Pearl Sunflower Studs — Mint"
+                      data-price="₦7,000"
+                      data-img="rgw%20assets/PHOTO-2026-06-18-00-37-08.jpg"
+                      data-desc="The same dome-shaped pearl sunflower stud on a mint green pearl base with silver and gold mixed metalwork. Fresh, unique, and beautifully different.">
+                      <div class="ds-card-media">
+                        <img src="rgw%20assets/PHOTO-2026-06-18-00-37-08.jpg" alt="Soleil Pearl Sunflower Studs in mint" width="959" height="1280" loading="lazy" decoding="async" draggable="false">
+                      </div>
+                      <div class="ds-card-body">
+                        <h3>Sunflower Studs — Mint</h3>
+                        <div class="ds-card-foot">
+                          <data value="7000">₦7,000</data>
+                          <button class="card-atc" type="button" data-act="add-to-cart" aria-label="Add Soleil Pearl Sunflower Studs to cart">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-inner">
+        <div class="newsletter-copy">
+          <p class="section-kicker">Stay In The Loop</p>
+          <h2>Join our newsletter for first access to edits, offers, and fresh arrivals.</h2>
+          <p>Be the first to see new collections, styling notes, private offers, and seasonal picks curated for everyday luxury.</p>
+        </div>
+        <form class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Enter your email address">
+          <button class="btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer-contact">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <!-- <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a> -->
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── State ───
+       Mobile nav, smart header, and cart badge are handled once,
+       site-wide, by app.js. This script only owns the hero slider
+       and the Daily Staples section. */
+
+    const heroSlider = document.querySelector(".hero-slider");
+    const heroSlides = document.querySelectorAll(".hero-slide");
+    const heroDots = document.querySelectorAll(".hero-dot");
+    let currentHeroSlide = 0;
+    let heroIntervalId;
+
+    /* ─── Hero slider ─── */
+    const setHeroSlide = index => {
+      if (!heroSlides.length) return;
+      currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === currentHeroSlide));
+      heroDots.forEach((dot, i) => dot.classList.toggle("is-active", i === currentHeroSlide));
+    };
+
+    const startHeroSlider = () => {
+      if (heroSlides.length < 2) return;
+      clearInterval(heroIntervalId);
+      heroIntervalId = window.setInterval(() => setHeroSlide(currentHeroSlide + 1), 4200);
+    };
+
+    heroDots.forEach((dot, i) => dot.addEventListener("click", () => { setHeroSlide(i); startHeroSlider(); }));
+
+    if (heroSlider) {
+      heroSlider.addEventListener("mouseenter", () => clearInterval(heroIntervalId));
+      heroSlider.addEventListener("mouseleave", startHeroSlider);
+    }
+
+    /* ─── Daily Staples: Jewellery Archive ⇄ Product Explorer ───
+       Two panels slide inside one stage (transform-only).
+       Shine sweeps the tray via a luminance mask, once per visit.
+       Rows auto-drift and are finger-swipeable, with momentum. */
+    const dsSection = document.getElementById("dailyStaples");
+    if (dsSection) {
+      const dsGallery = document.getElementById("dsGallery");
+      const dsForward = document.getElementById("dsForward");
+      const dsBack = document.getElementById("dsBack");
+      const dsArchive = document.getElementById("dsArchive");
+      const dsExplorer = document.getElementById("dsExplorer");
+      const dsReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let dsVisible = false;
+
+      /* state machine — the hidden panel is inert so focus can't land off-screen */
+      const setExplorer = (on) => {
+        dsSection.classList.toggle("is-explorer", on);
+        if ("inert" in dsArchive) { dsArchive.inert = on; dsExplorer.inert = !on; }
+        window.setTimeout(() => (on ? dsBack : dsForward)?.focus({ preventScroll: true }), dsReduced ? 0 : 820);
+      };
+      if ("inert" in dsExplorer) dsExplorer.inert = true;
+      dsForward?.addEventListener("click", () => setExplorer(true));
+      dsBack?.addEventListener("click", () => setExplorer(false));
+
+      /* shine — luminance mask keeps the light on the metal, off the tray */
+      if (dsGallery) {
+        if (window.CSS?.supports?.("mask-mode", "luminance")) {
+          const shine = dsGallery.querySelector(".ds-shine");
+          const src = dsGallery.querySelector("img")?.getAttribute("src");
+          if (shine && src) {
+            shine.style.maskImage = `url("${src}")`;
+            shine.style.maskMode = "luminance";
+            shine.style.maskSize = "cover";
+            shine.style.maskPosition = "center";
+          }
+        }
+        if (!dsReduced && "IntersectionObserver" in window) {
+          new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting && !dsSection.classList.contains("is-explorer")) {
+                dsGallery.classList.remove("shine-play");
+                void dsGallery.offsetWidth;
+                dsGallery.classList.add("shine-play");
+              }
+            });
+          }, { threshold: 0.45 }).observe(dsGallery);
+        }
+      }
+
+      /* carousel runs only while the section is actually on screen */
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach(entry => { dsVisible = entry.isIntersecting; });
+        }, { threshold: 0.15 }).observe(dsSection);
+      } else { dsVisible = true; }
+
+      /* ── Hold-to-peek: press and hold a card to preview it large;
+            release closes it. A short tap opens the product page. ── */
+      let dsPeekEl = null, dsPeekTimer = null, dsPeekShown = false;
+      const dsBuildPeek = () => {
+        if (dsPeekEl) return;
+        dsPeekEl = document.createElement("div");
+        dsPeekEl.className = "ds-peek";
+        dsPeekEl.setAttribute("aria-hidden", "true");
+        dsPeekEl.innerHTML =
+          '<div class="ds-peek-panel">' +
+            '<img alt="">' +
+            '<h3></h3>' +
+            '<data></data>' +
+            '<span>Release to close &middot; tap to open</span>' +
+          '</div>';
+        document.body.appendChild(dsPeekEl);
+      };
+      const dsOpenPeek = (card) => {
+        dsBuildPeek();
+        dsPeekEl.querySelector("img").src = card.dataset.img || "";
+        dsPeekEl.querySelector("h3").textContent = card.dataset.title || "";
+        dsPeekEl.querySelector("data").textContent = card.dataset.price || "";
+        dsPeekEl.classList.add("is-open");
+        dsPeekShown = true;
+      };
+      const dsClosePeek = () => { if (dsPeekEl) dsPeekEl.classList.remove("is-open"); };
+      const dsCancelPeekTimer = () => {
+        if (dsPeekTimer !== null) { window.clearTimeout(dsPeekTimer); dsPeekTimer = null; }
+      };
+
+      const makeDriftRow = (row, dir) => {
+        const track = row.querySelector(".ds-row-track");
+        const baseSet = row.querySelector(".ds-set");
+        if (!track || !baseSet) return;
+        row.classList.add("is-enhanced");
+
+        /* clone the card set until the loop is seamless at this viewport width */
+        const ensureLoop = () => {
+          const setW = baseSet.getBoundingClientRect().width;
+          const rowW = row.getBoundingClientRect().width;
+          if (!setW || !rowW) return setW;
+          const copies = Math.max(1, Math.ceil(rowW / setW));
+          while (track.querySelectorAll(".ds-set").length < copies + 1) {
+            const clone = baseSet.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            clone.querySelectorAll("button, a").forEach(el => el.setAttribute("tabindex", "-1"));
+            track.appendChild(clone);
+          }
+          return setW;
+        };
+
+        const SPEED = 26 * dir; /* px per second of auto-drift */
+        let setW = ensureLoop();
+        let offset = 0, vel = 0;
+        let pressing = false, dragging = false, hovering = false;
+        let lastX = 0, lastT = 0, movedTotal = 0;
+        let startX = 0, startY = 0, axis = null; /* 'x' = ours, 'y' = page scroll */
+        let rafId = null, prevT = null;
+
+        window.addEventListener("resize", () => { setW = ensureLoop(); });
+
+        const frame = (t) => {
+          if (prevT === null) prevT = t;
+          const dt = Math.min((t - prevT) / 1000, 0.05);
+          prevT = t;
+          if (!pressing) {
+            const auto = (!dsReduced && !hovering) ? SPEED : 0;
+            offset += (auto + vel) * dt;
+            vel *= Math.pow(0.004, dt); /* momentum decay */
+            if (Math.abs(vel) < 3) vel = 0;
+          }
+          if (setW > 0) {
+            offset = ((offset % setW) + setW) % setW;
+            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+          }
+          if (dsVisible && dsSection.classList.contains("is-explorer")) {
+            rafId = requestAnimationFrame(frame);
+          } else { rafId = null; prevT = null; }
+        };
+        const wake = () => {
+          if (rafId === null && dsVisible && dsSection.classList.contains("is-explorer")) {
+            setW = ensureLoop();
+            rafId = requestAnimationFrame(frame);
+          }
+        };
+        window.setInterval(wake, 300);
+
+        row.addEventListener("pointerenter", () => { hovering = true; });
+        row.addEventListener("pointerleave", () => { hovering = false; });
+
+        row.addEventListener("pointerdown", (e) => {
+          pressing = true; dragging = false; movedTotal = 0; vel = 0;
+          lastX = e.clientX; lastT = performance.now();
+          startX = e.clientX; startY = e.clientY; axis = null;
+          dsPeekShown = false;
+          /* Holding a card (not the Add button) reveals the preview */
+          const card = e.target.closest(".ds-card");
+          dsCancelPeekTimer();
+          if (card && !e.target.closest(".card-atc")) {
+            dsPeekTimer = window.setTimeout(() => { dsOpenPeek(card); }, 420);
+          }
+          wake();
+        });
+
+        /* Mobile: a NON-passive touchmove forces the browser to consult us
+           before scrolling. The first significant move decides the axis —
+           a horizontal gesture is kept (preventDefault stops the native
+           vertical scroll from firing pointercancel and killing the swipe);
+           a vertical one is handed to the page untouched. */
+        row.addEventListener("touchmove", (e) => {
+          if (!pressing) return;
+          const t = e.touches[0];
+          if (!t) return;
+          if (axis === null) {
+            const adx = Math.abs(t.clientX - startX);
+            const ady = Math.abs(t.clientY - startY);
+            if (adx > 6 || ady > 6) {
+              axis = adx > ady ? "x" : "y";
+              if (axis === "y") dsCancelPeekTimer();
+            }
+          }
+          if (axis === "x") e.preventDefault();
+        }, { passive: false });
+
+        row.addEventListener("pointermove", (e) => {
+          if (!pressing) return;
+          const dx = e.clientX - lastX;
+          const now = performance.now();
+          const dt = (now - lastT) / 1000;
+          movedTotal += Math.abs(dx);
+          /* Only becomes a drag after real movement — plain taps keep
+             their click, so cards open and Add fires fly-to-cart. */
+          if (!dragging && movedTotal > 6 && axis !== "y") {
+            dragging = true;
+            axis = "x";
+            dsCancelPeekTimer();
+            dsClosePeek();
+            row.classList.add("is-dragging");
+            try { row.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          if (dragging) {
+            offset -= dx;
+            if (dt > 0.001) vel = Math.max(-900, Math.min(900, -dx / dt));
+          }
+          lastX = e.clientX; lastT = now;
+        });
+
+        const endDrag = () => {
+          if (!pressing) return;
+          pressing = false;
+          axis = null;
+          dsCancelPeekTimer();
+          const wasDrag = dragging;
+          const wasPeek = dsPeekShown;
+          dragging = false;
+          dsPeekShown = false;
+          dsClosePeek();
+          row.classList.remove("is-dragging");
+          if (wasDrag || wasPeek) {
+            /* a swipe or a hold-preview, not a tap — swallow the click
+               that follows so cards don't navigate and buttons don't fire */
+            row.addEventListener("click", (e) => {
+              e.stopPropagation(); e.preventDefault();
+            }, { capture: true, once: true });
+          }
+        };
+        row.addEventListener("pointerup", endDrag);
+        row.addEventListener("pointercancel", endDrag);
+        /* long-press on touch devices must not open the context menu */
+        row.addEventListener("contextmenu", (e) => { if (pressing) e.preventDefault(); });
+      };
+      const dsRows = dsSection.querySelectorAll(".ds-row");
+      if (dsRows[0]) makeDriftRow(dsRows[0], 1);
+      if (dsRows[1]) makeDriftRow(dsRows[1], -1);
+    }
+
+    /* ─── Init ─── */
+    setHeroSlide(0);
+    startHeroSlider();
+  </script>
+  <script src="ecommerce.js"></script>
+  <!-- SPA cart drawer + checkout slide engine -->
+  <script src="supabase.js"></script>
+  <script src="fly-to-cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | Ritz Glamour World</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+  <meta name="description" content="Your Ritz Glamour World cart — review your luxury jewelry selections before checkout.">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body.page-cart { background: linear-gradient(180deg, #fffaf7 0%, #f7efe8 100%); }
+    .cart-layout { width: calc(100% - 2 * var(--header-inline)); max-width: 1400px; margin: 1.5rem auto 3rem; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr); gap: 1.2rem; align-items: start; }
+    .cart-panel, .summary-panel { background: rgba(255, 253, 251, 0.92); border: 1px solid rgba(62, 41, 36, 0.08); border-radius: 28px; box-shadow: 0 16px 42px rgba(62, 41, 36, 0.08); }
+    .cart-panel { padding: 1.2rem; }
+    .summary-panel { padding: 1.2rem; position: sticky; top: 1rem; }
+    .cart-header { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+    .cart-header h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: #3e2924; }
+    .cart-header p { color: rgba(36, 25, 22, 0.68); margin-top: 0.4rem; }
+    .cart-item { display: grid; grid-template-columns: 134px minmax(0, 1fr); gap: 1rem; border: 1px solid rgba(62, 41, 36, 0.08); border-radius: 22px; padding: 1rem; background: #fffdfb; margin-bottom: 1rem; }
+    .cart-item-media { border-radius: 18px; overflow: hidden; background: #f2e7dc; }
+    .cart-item-media img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-info { display: grid; gap: 0.85rem; }
+    .cart-item-info h2 { font-size: 1.2rem; color: #3e2924; }
+    .cart-item-meta { color: rgba(36, 25, 22, 0.62); font-size: 0.93rem; }
+    .cart-item-price { color: #ca7275; font-size: 1.1rem; font-weight: 500; }
+    .cart-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .qty-controls button { border: 0; width: 34px; height: 34px; border-radius: 999px; background: #f6ebe2; color: #3e2924; font-size: 1.1rem; cursor: pointer; }
+    .qty-controls input { width: 52px; text-align: center; border: 1px solid rgba(62, 41, 36, 0.12); border-radius: 999px; padding: 0.35rem 0; background: #fff; }
+    .cart-remove { border: 0; background: transparent; color: #9f3b3b; font-weight: 500; cursor: pointer; }
+    .summary-panel h2 { color: #3e2924; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .summary-lines { display: grid; gap: 0.8rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(62, 41, 36, 0.08); }
+    .summary-line { display: flex; justify-content: space-between; gap: 1rem; color: rgba(36, 25, 22, 0.72); }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.2rem; color: #3e2924; font-weight: 600; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid rgba(62, 41, 36, 0.08); }
+    .cta-group { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+    .cta-primary, .cta-secondary { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 999px; padding: 0 1.1rem; border: 0; text-decoration: none; font-weight: 500; cursor: pointer; }
+    .cta-primary { background: linear-gradient(135deg, #3e2924, #6f453d); color: #fffdfb; }
+    .cta-secondary { background: #f6ebe2; color: #3e2924; }
+    .empty-state { width: min(900px, calc(100% - 2rem)); margin: 2rem auto 4rem; padding: 2rem; border-radius: 28px; background: rgba(255, 253, 251, 0.9); border: 1px solid rgba(62, 41, 36, 0.08); text-align: center; display: none; }
+    .empty-state.is-visible { display: block; }
+    .empty-state h2 { color: #3e2924; margin-bottom: 0.6rem; }
+    .empty-state p { color: rgba(36, 25, 22, 0.7); margin-bottom: 1rem; }
+    @media (max-width: 920px) { .cart-layout { grid-template-columns: 1fr; } .summary-panel { position: static; } }
+  </style>
+</head>
+<body class="page-cart">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating pill navigation -->
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+
+    <nav class="nav-pill">
+      <button class="nav-close" aria-label="Close navigation">&times;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cart-layout">
+      <section class="cart-panel">
+        <div class="cart-header">
+          <div>
+            <p class="section-kicker">Cart</p>
+            <h1>Your cart</h1>
+            <p>Every item here is saved in your browser so you can continue shopping and return later.</p>
+          </div>
+        </div>
+
+        <div id="cartItems"></div>
+      </section>
+
+      <aside class="summary-panel">
+        <p class="section-kicker">Order summary</p>
+        <h2>Ready for checkout?</h2>
+        <p>Review shipping, taxes, and total before you proceed to payment.</p>
+
+        <div class="summary-lines">
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotalValue">₦0</strong></div>
+          <div class="summary-line"><span>Shipping</span><strong id="shippingValue">₦0</strong></div>
+          <div class="summary-line"><span>Estimated tax</span><strong id="taxValue">₦0</strong></div>
+        </div>
+
+        <div class="summary-total"><span>Total</span><strong id="totalValue">₦0</strong></div>
+
+        <div class="cta-group">
+          <a class="cta-primary" href="checkout.html">Proceed to Checkout</a>
+          <a class="cta-secondary" href="product.html">Continue shopping</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="empty-state" id="emptyState">
+      <h2>Your cart is empty</h2>
+      <p>Add a signature piece from the product page to fill your cart and continue to checkout.</p>
+      <a class="cta-primary" href="product.html">Browse products</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = 'ritz_cart_items';
+    const body = document.body;
+    const cartItemsContainer = document.getElementById('cartItems');
+    const subtotalValue = document.getElementById('subtotalValue');
+    const shippingValue = document.getElementById('shippingValue');
+    const taxValue = document.getElementById('taxValue');
+    const totalValue = document.getElementById('totalValue');
+    const emptyState = document.getElementById('emptyState');
+    const cartCount = document.getElementById('cartCount');
+    const menuToggle = document.querySelector('.hamburger');
+    const navBackdrop = document.querySelector('.nav-backdrop');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const siteHeader = document.querySelector('.header-container');
+
+    const getCartItems = () => {
+      try {
+        const raw = window.localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const setCartItems = (items) => {
+      try {
+        window.localStorage.setItem(CART_KEY, JSON.stringify(items));
+      } catch {}
+    };
+
+    const formatPrice = (value) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
+
+    const updateCartBadge = () => {
+      const count = getCartItems().reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) cartCount.textContent = String(count);
+    };
+
+    const renderCart = () => {
+      const items = getCartItems();
+      updateCartBadge();
+
+      if (!items.length) {
+        emptyState.classList.add('is-visible');
+        cartItemsContainer.innerHTML = '';
+        subtotalValue.textContent = formatPrice(0);
+        shippingValue.textContent = formatPrice(0);
+        taxValue.textContent = formatPrice(0);
+        totalValue.textContent = formatPrice(0);
+        return;
+      }
+
+      emptyState.classList.remove('is-visible');
+      const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shipping = subtotal > 0 ? 3000 : 0;
+      const tax = Math.round(subtotal * 0.075);
+      const total = subtotal + shipping + tax;
+
+      subtotalValue.textContent = formatPrice(subtotal);
+      shippingValue.textContent = formatPrice(shipping);
+      taxValue.textContent = formatPrice(tax);
+      totalValue.textContent = formatPrice(total);
+
+      cartItemsContainer.innerHTML = items.map((item) => `
+        <article class="cart-item" data-id="${item.id}" data-size="${item.size}" data-finish="${item.finish}">
+          <div class="cart-item-media">
+            <img src="${item.image}" alt="${item.title}" / loading="lazy" decoding="async">
+          </div>
+          <div class="cart-item-info">
+            <div>
+              <h2>${item.title}</h2>
+              <p class="cart-item-meta">${item.size} • ${item.finish}</p>
+            </div>
+            <p class="cart-item-price">${formatPrice(item.price * item.quantity)}</p>
+            <div class="cart-actions">
+              <div class="qty-controls">
+                <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button>
+                <input type="number" value="${item.quantity}" min="1" max="9" data-action="quantity" aria-label="Quantity" />
+                <button type="button" data-action="increase" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="cart-remove" data-action="remove">Remove</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    };
+
+    const updateItemQuantity = (itemId, size, finish, newQuantity) => {
+      const items = getCartItems().map((item) => {
+        if (item.id === itemId && item.size === size && item.finish === finish) {
+          return { ...item, quantity: newQuantity };
+        }
+        return item;
+      }).filter((item) => item.quantity > 0);
+      setCartItems(items);
+      renderCart();
+    };
+
+    const removeItem = (itemId, size, finish) => {
+      const items = getCartItems().filter((item) => !(item.id === itemId && item.size === size && item.finish === finish));
+      setCartItems(items);
+      renderCart();
+    };
+
+    cartItemsContainer?.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const itemCard = button.closest('.cart-item');
+      if (!itemCard) return;
+      const itemId = itemCard.dataset.id;
+      const size = itemCard.dataset.size;
+      const finish = itemCard.dataset.finish;
+
+      if (button.dataset.action === 'remove') {
+        removeItem(itemId, size, finish);
+      }
+      if (button.dataset.action === 'decrease') {
+        const input = itemCard.querySelector('[data-action="quantity"]');
+        const next = Math.max(1, Number(input.value) - 1);
+        input.value = String(next);
+        updateItemQuantity(itemId, size, finish, next);
+      }
+      if (button.dataset.action === 'increase') {
+        const input = itemCard.querySelector('[data-action="quantity"]');
+        const next = Math.min(9, Number(input.value) + 1);
+        input.value = String(next);
+        updateItemQuantity(itemId, size, finish, next);
+      }
+    });
+
+    cartItemsContainer?.addEventListener('change', (event) => {
+      const input = event.target.closest('[data-action="quantity"]');
+      if (!input) return;
+      const itemCard = input.closest('.cart-item');
+      const next = Math.max(1, Math.min(9, Number(input.value) || 1));
+      input.value = String(next);
+      updateItemQuantity(itemCard.dataset.id, itemCard.dataset.size, itemCard.dataset.finish, next);
+    });
+
+    /* Mobile nav handled site-wide by app.js. */
+
+    /* Expose for the SPA engine (app.js) so the standalone cart page
+       stays in sync when items change via the drawer. */
+    window.renderCart = renderCart;
+
+    window.addEventListener('storage', renderCart);
+    renderCart();
+  </script>
+
+  <!-- SPA cart drawer + checkout slide engine -->
+  <script src="supabase.js"></script>
+  <script src="fly-to-cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

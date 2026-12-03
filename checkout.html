@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Ritz Glamour World</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet" />
+  <meta name="description" content="Checkout — complete your Ritz Glamour World order securely.">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body.page-checkout { background: linear-gradient(180deg, #fffdfb 0%, #f7efe8 100%); }
+    .checkout-layout { width: calc(100% - 2 * var(--header-inline)); max-width: 1400px; margin: 1.5rem auto 3rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr); gap: 1.2rem; align-items: start; }
+    .checkout-panel, .summary-panel { background: rgba(255, 253, 251, 0.92); border: 1px solid rgba(62, 41, 36, 0.08); border-radius: 28px; box-shadow: 0 16px 42px rgba(62, 41, 36, 0.08); }
+    .checkout-panel { padding: 1.2rem; }
+    .summary-panel { padding: 1.2rem; position: sticky; top: 1rem; }
+    .checkout-panel h1 { color: #3e2924; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .checkout-panel p { color: rgba(36, 25, 22, 0.68); margin-top: 0.5rem; }
+    .checkout-form { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .form-field { display: grid; gap: 0.45rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.92rem; color: #3e2924; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; border: 1px solid rgba(62, 41, 36, 0.12); border-radius: 14px; padding: 0.85rem 0.95rem; background: #fffdfb; font: inherit; }
+    .form-field textarea { min-height: 110px; resize: vertical; }
+    .order-note { background: #f6ebe2; padding: 0.9rem 1rem; border-radius: 16px; color: #3e2924; }
+    .summary-list { display: grid; gap: 0.85rem; margin-top: 1rem; }
+    .summary-item { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(62, 41, 36, 0.08); }
+    .summary-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 14px; }
+    .summary-item strong { display: block; color: #3e2924; }
+    .summary-item span { color: rgba(36, 25, 22, 0.62); font-size: 0.92rem; }
+    .summary-line { display: flex; justify-content: space-between; gap: 1rem; color: rgba(36, 25, 22, 0.72); margin-top: 0.75rem; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.15rem; color: #3e2924; font-weight: 600; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid rgba(62, 41, 36, 0.08); }
+    .checkout-actions { display: grid; gap: 0.8rem; margin-top: 1.15rem; }
+    .cta-primary, .cta-secondary { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 999px; padding: 0 1.1rem; text-decoration: none; border: 0; font-weight: 500; cursor: pointer; }
+    .cta-primary { background: linear-gradient(135deg, #3e2924, #6f453d); color: #fffdfb; }
+    .cta-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cta-secondary { background: #f6ebe2; color: #3e2924; }
+    .checkout-status { min-height: 1.4rem; color: #3e2924; font-weight: 500; }
+
+    /* ── Consent line ── */
+    .consent { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; line-height: 1.5; font-size: 0.92rem; }
+    .consent__box { width: 18px; height: 18px; margin-top: 2px; accent-color: #6f453d; flex-shrink: 0; cursor: pointer; }
+    .consent__text { color: #8a7565; }
+    .consent__text a { color: #3e2924; text-decoration: underline; text-underline-offset: 2px; }
+    .consent__text a:hover { color: #6f453d; }
+
+    /* ── Payment badges ── */
+    .pay-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.4rem; }
+    .pay-badge { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 6px; background: #fffdfb; border: 1px solid rgba(62, 41, 36, 0.14); border-radius: 6px; box-shadow: 0 1px 2px rgba(24, 18, 14, 0.06); }
+    .pay-badge svg { display: block; height: 20px; width: auto; }
+    .pay-badge--dark { background: #1a2440; border-color: #1a2440; }
+    .pay-badge--teal { background: #fffdfb; }
+
+    @media (max-width: 920px) { .checkout-layout { grid-template-columns: 1fr; } .summary-panel { position: static; } .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-checkout">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating pill navigation -->
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+
+    <nav class="nav-pill">
+      <button class="nav-close" aria-label="Close navigation">&times;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="checkout-layout">
+      <section class="checkout-panel">
+        <p class="section-kicker">Checkout</p>
+        <h1>Complete your order</h1>
+        <p>Enter your shipping details and choose a payment method to finish the checkout flow.</p>
+
+        <form class="checkout-form" id="checkoutForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Adaeze Onyema" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="hello@ritzg.com" required />
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" placeholder="08012345678" required />
+            </div>
+            <div class="form-field">
+              <label for="deliveryMethod">Delivery method</label>
+              <select id="deliveryMethod" name="deliveryMethod" required>
+                <option value="Standard delivery">Standard delivery</option>
+                <option value="Express delivery">Express delivery</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="address">Shipping address</label>
+              <textarea id="address" name="address" placeholder="Street, apartment, city, and state" required></textarea>
+            </div>
+            <div class="form-field">
+              <label for="paymentMethod">Payment method</label>
+              <select id="paymentMethod" name="paymentMethod" required>
+                <option value="Card">Credit or debit card</option>
+                <option value="Bank transfer">Bank transfer</option>
+                <option value="Cash on delivery">Cash on delivery</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="promoCode">Promo code</label>
+              <input id="promoCode" name="promoCode" type="text" placeholder="Optional" />
+            </div>
+          </div>
+
+          <div class="order-note">
+            <strong>Order note:</strong> This checkout flow simulates the routed purchase journey and clears the saved cart after a successful submission.
+          </div>
+
+          <!-- ── Consent line ── -->
+          <label class="consent">
+            <input type="checkbox" class="consent__box" id="agreeTerms" required />
+            <span class="consent__text">
+              I agree to the <a href="shipping.html">Shipping</a> and
+              <a href="returns.html">Returns &amp; Refunds</a> policies, the
+              <a href="terms.html">Terms &amp; Conditions of Sale</a>, and the
+              <a href="privacy.html">Privacy &amp; Cookies Policy</a>.
+            </span>
+          </label>
+
+          <!-- ── Payment badges ── -->
+          <div class="pay-row" aria-label="Accepted payment methods">
+            <span class="pay-badge" title="Apple Pay">
+              <svg viewBox="0 0 40 24" width="40" height="24" role="img" aria-label="Apple Pay">
+                <text x="6" y="16" font-family="-apple-system,Helvetica,Arial" font-size="11" font-weight="600" fill="#111"></text>
+                <text x="17" y="16" font-family="Helvetica,Arial" font-size="11" font-weight="500" fill="#111">Pay</text>
+              </svg>
+            </span>
+            <span class="pay-badge" title="Google Pay">
+              <svg viewBox="0 0 44 24" width="44" height="24" role="img" aria-label="Google Pay">
+                <text x="5" y="16" font-family="Arial" font-size="11" font-weight="700" fill="#4285F4">G</text>
+                <text x="14" y="16" font-family="Arial" font-size="11" font-weight="500" fill="#5f6368">Pay</text>
+              </svg>
+            </span>
+            <span class="pay-badge" title="PayPal">
+              <svg viewBox="0 0 54 24" width="54" height="24" role="img" aria-label="PayPal">
+                <text x="6" y="16" font-family="Arial" font-size="11" font-weight="700" font-style="italic" fill="#003087">Pay</text>
+                <text x="27" y="16" font-family="Arial" font-size="11" font-weight="700" font-style="italic" fill="#009cde">Pal</text>
+              </svg>
+            </span>
+            <span class="pay-badge pay-badge--dark" title="American Express">
+              <svg viewBox="0 0 50 24" width="50" height="24" role="img" aria-label="American Express">
+                <text x="25" y="15" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" letter-spacing="0.5" fill="#fff">AMEX</text>
+              </svg>
+            </span>
+            <span class="pay-badge pay-badge--dark" title="Visa">
+              <svg viewBox="0 0 46 24" width="46" height="24" role="img" aria-label="Visa">
+                <text x="23" y="16" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" font-style="italic" letter-spacing="1" fill="#fff">VISA</text>
+              </svg>
+            </span>
+            <span class="pay-badge" title="Mastercard">
+              <svg viewBox="0 0 44 24" width="44" height="24" role="img" aria-label="Mastercard">
+                <circle cx="18" cy="12" r="7" fill="#eb001b"/>
+                <circle cx="26" cy="12" r="7" fill="#f79e1b" fill-opacity="0.85"/>
+              </svg>
+            </span>
+            <span class="pay-badge pay-badge--teal" title="Maestro">
+              <svg viewBox="0 0 50 24" width="50" height="24" role="img" aria-label="Maestro">
+                <circle cx="20" cy="12" r="7" fill="#0099df"/>
+                <circle cx="28" cy="12" r="7" fill="#ed0006" fill-opacity="0.82"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="checkout-actions">
+            <button class="cta-primary" type="submit" id="placeOrderBtn" disabled>Place order</button>
+            <a class="cta-secondary" href="cart.html">Return to cart</a>
+          </div>
+
+          <p class="checkout-status" id="checkoutStatus" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="summary-panel">
+        <p class="section-kicker">Review</p>
+        <h2>Order summary</h2>
+        <p>Items from your saved cart are displayed here so you can confirm before checkout.</p>
+
+        <div class="summary-list" id="summaryList"></div>
+
+        <div class="summary-line"><span>Subtotal</span><strong id="subtotalValue">₦0</strong></div>
+        <div class="summary-line"><span>Shipping</span><strong id="shippingValue">₦0</strong></div>
+        <div class="summary-line"><span>Estimated tax</span><strong id="taxValue">₦0</strong></div>
+        <div class="summary-total"><span>Total</span><strong id="totalValue">₦0</strong></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = 'ritz_cart_items';
+    const checkoutForm = document.getElementById('checkoutForm');
+    const summaryList = document.getElementById('summaryList');
+    const subtotalValue = document.getElementById('subtotalValue');
+    const shippingValue = document.getElementById('shippingValue');
+    const taxValue = document.getElementById('taxValue');
+    const totalValue = document.getElementById('totalValue');
+    const status = document.getElementById('checkoutStatus');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const agreeBox = document.getElementById('agreeTerms');
+
+    /* Gate the Place Order button behind the consent checkbox:
+       it stays disabled until the box is ticked. */
+    const syncPlaceOrder = () => {
+      if (placeOrderBtn) placeOrderBtn.disabled = !(agreeBox && agreeBox.checked);
+    };
+    agreeBox?.addEventListener('change', syncPlaceOrder);
+    syncPlaceOrder();
+    const cartCount = document.getElementById('cartCount');
+    const body = document.body;
+    const menuToggle = document.querySelector('.hamburger');
+    const navBackdrop = document.querySelector('.nav-backdrop');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const siteHeader = document.querySelector('.header-container');
+
+    const getCartItems = () => {
+      try {
+        const raw = window.localStorage.getItem(CART_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const formatPrice = (value) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(value);
+
+    const renderSummary = () => {
+      const items = getCartItems();
+      const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shipping = subtotal > 0 ? 3000 : 0;
+      const tax = Math.round(subtotal * 0.075);
+      const total = subtotal + shipping + tax;
+
+      subtotalValue.textContent = formatPrice(subtotal);
+      shippingValue.textContent = formatPrice(shipping);
+      taxValue.textContent = formatPrice(tax);
+      totalValue.textContent = formatPrice(total);
+
+      if (!items.length) {
+        summaryList.innerHTML = '<p class="order-note">Your cart is empty. Add a product first to continue to checkout.</p>';
+        return;
+      }
+
+      summaryList.innerHTML = items.map((item) => `
+        <div class="summary-item">
+          <img src="${item.image}" alt="${item.title}" / loading="lazy" decoding="async">
+          <div>
+            <strong>${item.title}</strong>
+            <span>${item.size} • ${item.finish} • Qty ${item.quantity}</span>
+          </div>
+          <strong>${formatPrice(item.price * item.quantity)}</strong>
+        </div>
+      `).join('');
+    };
+
+    const updateCartBadge = () => {
+      const count = getCartItems().reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) cartCount.textContent = String(count);
+    };
+
+    checkoutForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const items = getCartItems();
+
+      if (!items.length) {
+        status.textContent = 'Your cart is empty. Add an item first and return here when you are ready.';
+        return;
+      }
+
+      const agree = document.getElementById('agreeTerms');
+      if (agree && !agree.checked) {
+        status.textContent = 'Please agree to the policies before placing your order.';
+        return;
+      }
+
+      window.localStorage.removeItem(CART_KEY);
+      updateCartBadge();
+      renderSummary();
+      status.textContent = 'Order placed successfully. Your cart has been cleared and the checkout flow is complete.';
+      checkoutForm.reset();
+    });
+
+    /* Mobile nav handled site-wide by app.js. */
+
+    /* Expose for the SPA engine (app.js) so the standalone checkout page
+       stays in sync when items change via the drawer. */
+    window.renderSummary = renderSummary;
+
+    window.addEventListener('storage', () => { renderSummary(); updateCartBadge(); });
+
+    renderSummary();
+    updateCartBadge();
+  </script>
+
+  <!-- SPA cart drawer + checkout slide engine -->
+  <script src="supabase.js"></script>
+  <script src="fly-to-cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

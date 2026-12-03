@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Ritz Glamour World</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
+  <meta name="description" content="Sign in to your Ritz Glamour World account to manage orders, wishlist and settings.">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.page-auth { background: linear-gradient(180deg, #fffdfb 0%, #f7efe8 100%); }
+
+    /* ── Shared auth shell ── */
+    .auth-shell {
+      width: 100%;
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 5rem) var(--header-inline);
+    }
+
+    .auth-card {
+      width: min(460px, 100%);
+      background: rgba(255, 253, 251, 0.96);
+      border: 1px solid rgba(62, 41, 36, 0.08);
+      border-radius: 28px;
+      padding: clamp(1.8rem, 5vw, 3rem);
+      box-shadow: 0 24px 60px rgba(62, 41, 36, 0.1);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-header .auth-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e6b0a0);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.4rem;
+      margin: 0 auto 1rem;
+    }
+
+    .auth-header h1 {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: #5e5147;
+      margin-bottom: 0.4rem;
+    }
+
+    .auth-header p { font-size: 0.9rem; color: rgba(94, 81, 71, 0.65); }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label { font-size: 0.82rem; color: #5e5147; }
+
+    .field input {
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(62, 41, 36, 0.14);
+      border-radius: 12px;
+      background: #fff;
+      font: inherit;
+      font-size: 0.95rem;
+      color: #5e5147;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: rgba(202, 114, 117, 0.5);
+      box-shadow: 0 0 0 3px rgba(202, 114, 117, 0.1);
+    }
+
+    .field input::placeholder { color: rgba(94, 81, 71, 0.38); }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-row label { font-size: 0.82rem; color: #5e5147; }
+    .field-row a { font-size: 0.82rem; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    .auth-submit {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #18120e;
+      color: #fffdfb;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .auth-submit:hover { background: #2d201c; transform: translateY(-1px); }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(94, 81, 71, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(62, 41, 36, 0.1);
+    }
+
+    .auth-footer-note {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(94, 81, 71, 0.6);
+    }
+
+    .auth-footer-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    #loginStatus {
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 1.2em;
+      color: var(--accent);
+    }
+
+    /* ── Logged-in dashboard ── */
+    .account-shell {
+      width: min(900px, calc(100% - 2rem));
+      margin: 2rem auto 4rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .account-sidebar {
+      background: rgba(255, 253, 251, 0.96);
+      border: 1px solid rgba(62, 41, 36, 0.08);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      box-shadow: 0 12px 32px rgba(62, 41, 36, 0.07);
+    }
+
+    .account-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e6b0a0);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.5rem;
+      margin: 0 auto 0.75rem;
+    }
+
+    .account-name {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5e5147;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(62, 41, 36, 0.08);
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      color: rgba(94, 81, 71, 0.75);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active { background: rgba(202, 114, 117, 0.1); color: var(--accent); }
+
+    .sidebar-link i { font-size: 1rem; width: 18px; }
+
+    .account-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .account-panel {
+      background: rgba(255, 253, 251, 0.96);
+      border: 1px solid rgba(62, 41, 36, 0.08);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(62, 41, 36, 0.07);
+    }
+
+    .account-panel h2 {
+      font-size: 1rem;
+      color: #5e5147;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(62, 41, 36, 0.08);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .info-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .info-item span:first-child { font-size: 0.75rem; color: rgba(94, 81, 71, 0.55); text-transform: uppercase; letter-spacing: 0.1em; }
+    .info-item span:last-child { font-size: 0.95rem; color: #5e5147; }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: rgba(94, 81, 71, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .empty-state i { font-size: 2rem; display: block; margin-bottom: 0.5rem; opacity: 0.4; }
+
+    .logout-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid rgba(62, 41, 36, 0.14);
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(94, 81, 71, 0.65);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .logout-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .account-shell { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-auth">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating pill navigation -->
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+    <nav class="nav-pill">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- LOGIN VIEW (shown when not logged in) -->
+    <div class="auth-shell" id="loginView">
+      <div class="auth-card">
+
+        <div class="auth-header">
+          <div class="auth-icon"><i class="ri-user-line"></i></div>
+          <h1>Welcome Back</h1>
+          <p>Sign in to your Ritz Glamour World account</p>
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="loginPassword">Password</label>
+              <a href="forgot-password.html">Forgot password?</a>
+            </div>
+            <input type="password" id="loginPassword" name="password" placeholder="Your password" required>
+          </div>
+
+          <p id="loginStatus" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="auth-submit">Sign In</button>
+
+          <div class="auth-divider">or</div>
+
+          <p class="auth-footer-note">Don't have an account? <a href="signup.html">Create one</a></p>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW (shown when logged in) -->
+    <div class="account-shell" id="dashboardView" style="display:none;">
+
+      <aside class="account-sidebar">
+        <div class="account-avatar"><i class="ri-user-line"></i></div>
+        <p class="account-name" id="accountName">—</p>
+        <button class="sidebar-link active" data-panel="overview"><i class="ri-dashboard-line"></i> Overview</button>
+        <button class="sidebar-link" data-panel="orders"><i class="ri-shopping-bag-line"></i> My Orders</button>
+        <button class="sidebar-link" data-panel="wishlist"><i class="ri-heart-line"></i> Wishlist</button>
+        <button class="sidebar-link" data-panel="addresses"><i class="ri-map-pin-2-line"></i> Addresses</button>
+        <button class="sidebar-link" data-panel="settings"><i class="ri-settings-3-line"></i> Settings</button>
+        <button class="logout-btn" id="logoutBtn"><i class="ri-logout-box-line"></i> Sign Out</button>
+      </aside>
+
+      <div class="account-main">
+
+        <!-- OVERVIEW -->
+        <div class="account-panel" data-section="overview">
+          <h2>Account Details</h2>
+          <div class="info-grid" id="accountDetails">
+            <div class="info-item">
+              <span>Full Name</span>
+              <span id="detailName">—</span>
+            </div>
+            <div class="info-item">
+              <span>Email</span>
+              <span id="detailEmail">—</span>
+            </div>
+            <div class="info-item">
+              <span>Member Since</span>
+              <span id="detailSince">—</span>
+            </div>
+            <div class="info-item">
+              <span>Account Status</span>
+              <span style="color:#2d7a3a;">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="account-panel" data-section="orders" style="display:none;">
+          <h2>Recent Orders</h2>
+          <div class="empty-state">
+            <i class="ri-shopping-bag-line"></i>
+            No orders yet — <a href="men.html" style="color:var(--accent);">start shopping</a>
+          </div>
+        </div>
+
+        <!-- WISHLIST -->
+        <div class="account-panel" data-section="wishlist" style="display:none;">
+          <h2>Wishlist</h2>
+          <div class="empty-state">
+            <i class="ri-heart-line"></i>
+            Nothing saved yet
+          </div>
+        </div>
+
+        <!-- ADDRESSES -->
+        <div class="account-panel" data-section="addresses" style="display:none;">
+          <h2>Addresses</h2>
+          <div class="empty-state">
+            <i class="ri-map-pin-2-line"></i>
+            No saved addresses yet
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="account-panel" data-section="settings" style="display:none;">
+          <h2>Settings</h2>
+          <form class="auth-form" id="settingsForm" novalidate style="max-width:420px;">
+            <div class="field">
+              <label for="setFirstName">First Name</label>
+              <input type="text" id="setFirstName" placeholder="First name" required>
+            </div>
+            <div class="field">
+              <label for="setLastName">Last Name</label>
+              <input type="text" id="setLastName" placeholder="Last name" required>
+            </div>
+            <div class="field">
+              <label for="setPhone">Phone Number</label>
+              <input type="tel" id="setPhone" placeholder="+234 800 000 0000">
+            </div>
+            <div class="field">
+              <label for="setPassword">New Password</label>
+              <input type="password" id="setPassword" placeholder="Leave blank to keep current">
+            </div>
+            <div class="field">
+              <label for="setConfirm">Confirm New Password</label>
+              <input type="password" id="setConfirm" placeholder="Repeat new password">
+            </div>
+            <p id="settingsStatus" role="status" aria-live="polite" style="font-size:0.88rem;min-height:1.2em;text-align:left;"></p>
+            <button type="submit" class="auth-submit">Save Changes</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase.js"></script>
+  <script>
+    /* ── helpers ── */
+    function $(id) { return document.getElementById(id); }
+
+    function showDashboard(user, meta) {
+      const firstName = meta && meta.first_name ? meta.first_name : (user.email.split('@')[0]);
+      const lastName  = meta && meta.last_name  ? meta.last_name  : '';
+      const since     = new Date(user.created_at || Date.now())
+                          .toLocaleDateString('en-NG', { month: 'long', year: 'numeric' });
+
+      $('loginView').style.display    = 'none';
+      $('dashboardView').style.display = 'grid';
+      $('accountName').textContent    = (firstName + ' ' + lastName).trim();
+      $('detailName').textContent     = (firstName + ' ' + lastName).trim();
+      $('detailEmail').textContent    = user.email;
+      $('detailSince').textContent    = since;
+
+      /* pre-fill settings */
+      $('setFirstName').value = firstName;
+      $('setLastName').value  = lastName;
+      $('setPhone').value     = (meta && meta.phone) || '';
+
+      loadOrders(user.email);
+    }
+
+    /* ── order history ── */
+    async function loadOrders(email) {
+      const panel = document.querySelector('[data-section="orders"]');
+      if (!panel) return;
+      panel.innerHTML = '<h2>Recent Orders</h2><p style="color:rgba(94,81,71,.5);font-size:.9rem;">Loading…</p>';
+
+      const { data, error } = await window.rgwSupabase
+        .from('orders')
+        .select('*')
+        .eq('customer_email', email)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      if (error || !data || !data.length) {
+        panel.innerHTML =
+          '<h2>Recent Orders</h2>' +
+          '<div class="empty-state"><i class="ri-shopping-bag-line"></i>' +
+          'No orders yet — <a href="men.html" style="color:var(--accent);">start shopping</a></div>';
+        return;
+      }
+
+      const rows = data.map(o => {
+        const date  = new Date(o.created_at).toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' });
+        const total = new Intl.NumberFormat('en-NG', { style:'currency', currency:'NGN', maximumFractionDigits:0 }).format(o.total);
+        const items = Array.isArray(o.items) ? o.items.map(i => i.title + ' ×' + i.quantity).join(', ') : '—';
+        return `<div style="border:1px solid rgba(62,41,36,.08);border-radius:14px;padding:1rem;margin-bottom:.75rem;background:#fffdfb;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;">
+            <strong style="color:#5e5147;font-size:.95rem;">${o.order_ref}</strong>
+            <span style="font-size:.82rem;background:#f6ebe2;padding:.3rem .75rem;border-radius:999px;color:#6f453d;">${o.status || 'pending'}</span>
+          </div>
+          <p style="font-size:.85rem;color:rgba(94,81,71,.6);margin:.35rem 0 .2rem;">${date}</p>
+          <p style="font-size:.88rem;color:#6b5b4f;">${items}</p>
+          <p style="font-size:.95rem;font-weight:600;color:#ca7275;margin-top:.4rem;">${total}</p>
+        </div>`;
+      }).join('');
+
+      panel.innerHTML = '<h2>Recent Orders</h2>' + rows;
+    }
+
+    /* ── boot: check session ── */
+    document.addEventListener('rgw:supabase-ready', async function () {
+      const { data: { session } } = await window.rgwSupabase.auth.getSession();
+      if (session) {
+        showDashboard(session.user, session.user.user_metadata);
+      }
+
+      /* listen for auth changes (login / logout from another tab) */
+      window.rgwSupabase.auth.onAuthStateChange((_event, s) => {
+        if (s) {
+          showDashboard(s.user, s.user.user_metadata);
+        } else {
+          $('dashboardView').style.display = 'none';
+          $('loginView').style.display     = 'flex';
+        }
+      });
+    });
+
+    /* ── login form ── */
+    $('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const statusEl = $('loginStatus');
+      const email    = $('loginEmail').value.trim().toLowerCase();
+      const pwd      = $('loginPassword').value;
+      statusEl.style.color = 'var(--accent)';
+
+      if (!window.rgwSupabase) { statusEl.textContent = 'Still loading — please try again.'; return; }
+
+      statusEl.textContent = 'Signing in…';
+      const { data, error } = await window.rgwSupabase.auth.signInWithPassword({ email, password: pwd });
+
+      if (error) { statusEl.textContent = error.message; return; }
+
+      statusEl.style.color = '#2d7a3a';
+      statusEl.textContent = 'Welcome back!';
+      showDashboard(data.user, data.user.user_metadata);
+    });
+
+    /* ── sidebar panel switching ── */
+    document.querySelectorAll('.sidebar-link[data-panel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.panel;
+        document.querySelectorAll('.sidebar-link[data-panel]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.account-main [data-section]').forEach(panel => {
+          panel.style.display = panel.dataset.section === target ? '' : 'none';
+        });
+      });
+    });
+
+    /* ── settings form ── */
+    $('settingsForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const statusEl = $('settingsStatus');
+      const newPwd   = $('setPassword').value;
+      const confirm  = $('setConfirm').value;
+      statusEl.style.color = 'var(--accent)';
+
+      if (newPwd && newPwd.length < 8) { statusEl.textContent = 'Password must be at least 8 characters.'; return; }
+      if (newPwd && newPwd !== confirm) { statusEl.textContent = 'Passwords do not match.'; return; }
+
+      const updates = {
+        data: {
+          first_name: $('setFirstName').value.trim(),
+          last_name:  $('setLastName').value.trim(),
+          phone:      $('setPhone').value.trim()
+        }
+      };
+      if (newPwd) updates.password = newPwd;
+
+      const { error } = await window.rgwSupabase.auth.updateUser(updates);
+      if (error) { statusEl.textContent = error.message; return; }
+
+      $('setPassword').value = '';
+      $('setConfirm').value  = '';
+      statusEl.style.color   = '#2d7a3a';
+      statusEl.textContent   = 'Changes saved.';
+      setTimeout(() => { statusEl.textContent = ''; }, 2500);
+    });
+
+    /* ── logout ── */
+    $('logoutBtn').addEventListener('click', async function () {
+      await window.rgwSupabase.auth.signOut();
+      $('dashboardView').style.display = 'none';
+      $('loginView').style.display     = 'flex';
+      $('loginStatus').textContent     = '';
+      $('loginForm').reset();
+    });
+  </script>
+  <script src="fly-to-cart.js"></script>
+</body>
+</html>

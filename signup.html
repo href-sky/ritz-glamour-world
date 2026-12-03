@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Ritz Glamour World</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
+  <meta name="description" content="Create your Ritz Glamour World account and enjoy faster checkout, order tracking and exclusive offers.">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.page-auth { background: linear-gradient(180deg, #fffdfb 0%, #f7efe8 100%); }
+
+    .auth-shell {
+      width: 100%;
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 5rem) var(--header-inline);
+    }
+
+    .auth-card {
+      width: min(480px, 100%);
+      background: rgba(255, 253, 251, 0.96);
+      border: 1px solid rgba(62, 41, 36, 0.08);
+      border-radius: 28px;
+      padding: clamp(1.8rem, 5vw, 3rem);
+      box-shadow: 0 24px 60px rgba(62, 41, 36, 0.1);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-header .auth-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #e6b0a0);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.4rem;
+      margin: 0 auto 1rem;
+    }
+
+    .auth-header h1 {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: #5e5147;
+      margin-bottom: 0.4rem;
+    }
+
+    .auth-header p {
+      font-size: 0.9rem;
+      color: rgba(94, 81, 71, 0.65);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: #5e5147;
+      letter-spacing: 0.02em;
+    }
+
+    .field input {
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(62, 41, 36, 0.14);
+      border-radius: 12px;
+      background: #fff;
+      font: inherit;
+      font-size: 0.95rem;
+      color: #5e5147;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: rgba(202, 114, 117, 0.5);
+      box-shadow: 0 0 0 3px rgba(202, 114, 117, 0.1);
+    }
+
+    .field input::placeholder { color: rgba(94, 81, 71, 0.38); }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(94, 81, 71, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(62, 41, 36, 0.1);
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #18120e;
+      color: #fffdfb;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .auth-submit:hover {
+      background: #2d201c;
+      transform: translateY(-1px);
+    }
+
+    .auth-footer-note {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(94, 81, 71, 0.6);
+      margin-top: 0.5rem;
+    }
+
+    .auth-footer-note a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .auth-terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: rgba(94, 81, 71, 0.65);
+    }
+
+    .auth-terms input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; }
+    .auth-terms a { color: var(--accent); }
+
+    #signupStatus {
+      font-size: 0.88rem;
+      text-align: center;
+      min-height: 1.2em;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body class="page-auth">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating pill navigation -->
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+    <nav class="nav-pill">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-shell">
+      <div class="auth-card">
+
+        <div class="auth-header">
+          <div class="auth-icon"><i class="ri-user-add-line"></i></div>
+          <h1>Create Account</h1>
+          <p>Join Ritz Glamour World and shop with ease</p>
+        </div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Ada" required>
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Okonkwo" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8">
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password" required>
+          </div>
+
+          <label class="auth-terms">
+            <input type="checkbox" id="agreeTerms" required>
+            I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>
+          </label>
+
+          <p id="signupStatus" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="auth-submit">Create Account</button>
+
+          <div class="auth-divider">or</div>
+
+          <p class="auth-footer-note">Already have an account? <a href="account.html">Sign in</a></p>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase.js"></script>
+  <script>
+    const form   = document.getElementById('signupForm');
+    const status = document.getElementById('signupStatus');
+
+    function setStatus(msg, ok) {
+      status.textContent = msg;
+      status.style.color = ok ? '#2d7a3a' : 'var(--accent)';
+    }
+
+    /* If already logged in, skip to dashboard */
+    document.addEventListener('rgw:supabase-ready', async function () {
+      const { data: { session } } = await window.rgwSupabase.auth.getSession();
+      if (session) window.location.replace('account.html');
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      setStatus('', false);
+
+      const firstName = form.firstName.value.trim();
+      const lastName  = form.lastName.value.trim();
+      const email     = form.email.value.trim().toLowerCase();
+      const phone     = form.phone.value.trim();
+      const pwd       = form.password.value;
+      const confirm   = form.confirmPassword.value;
+      const agreed    = form.agreeTerms.checked;
+
+      if (!firstName || !lastName) { setStatus('Please enter your full name.', false); return; }
+      if (!email)                   { setStatus('Please enter a valid email address.', false); return; }
+      if (pwd.length < 8)           { setStatus('Password must be at least 8 characters.', false); return; }
+      if (pwd !== confirm)          { setStatus('Passwords do not match.', false); return; }
+      if (!agreed)                  { setStatus('Please agree to the terms to continue.', false); return; }
+
+      if (!window.rgwSupabase) { setStatus('Still loading — please try again in a moment.', false); return; }
+
+      setStatus('Creating your account…', false);
+      const { error } = await window.rgwSupabase.auth.signUp({
+        email,
+        password: pwd,
+        options: {
+          data: { first_name: firstName, last_name: lastName, phone }
+        }
+      });
+
+      if (error) { setStatus(error.message, false); return; }
+
+      setStatus('Account created! Redirecting…', true);
+      setTimeout(() => { window.location.href = 'account.html'; }, 1200);
+    });
+  </script>
+  <script src="fly-to-cart.js"></script>
+</body>
+</html>

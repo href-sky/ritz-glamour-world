@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Ritz Glamour World</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
+  <meta name="description" content="Contact Ritz Glamour World — reach us via WhatsApp, email or our contact form. Based in Lagos, Nigeria.">
+  <meta property="og:title" content="Contact Us | Ritz Glamour World">
+  <meta property="og:description" content="Reach Ritz Glamour World via WhatsApp, email or our contact form.">
+  <meta property="og:image" content="rgw%20assets/logoRGW.png">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#18120e">
+  <link rel="icon" type="image/png" href="rgw%20assets/logoRGW.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-contact">
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating pill navigation -->
+  <header class="header-container">
+    <div class="logo">
+      <a href="index.html" aria-label="Ritz Glamour World home">
+        <span class="pill-brand-mark"><i class="ri-vip-diamond-line"></i></span>
+        <span class="logo-label">RGW</span>
+      </a>
+    </div>
+
+    <nav class="nav-pill">
+      <button class="nav-close" aria-label="Close navigation">&times;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+        <div class="nav-utilities">
+      <a href="#" class="search-icon" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </a>
+      <a href="cart.html" class="cart-button" aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="contact-hero" aria-labelledby="page-title">
+      <div class="contact-hero-inner">
+        <span class="contact-eyebrow">Ritz Concierge</span>
+        <h1 id="page-title">Contact Us</h1>
+        <p>We'd love to hear from you</p>
+      </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="contact-section" aria-labelledby="info-title">
+      <div class="contact-section-heading" data-animate>
+        <h2 id="info-title">Reach our jewelry concierge</h2>
+        <p>Speak with us about orders, styling guidance, custom requests, or anything you need before choosing your next signature piece.</p>
+      </div>
+
+      <div class="contact-cards">
+        <article class="contact-card" data-animate>
+          <div>
+            <span class="contact-card-icon"><i class="ri-phone-line" aria-hidden="true"></i></span>
+            <h3>Phone</h3>
+          </div>
+          <a href="tel:09022777513">09022777513</a>
+        </article>
+
+        <article class="contact-card" data-animate>
+          <div>
+            <span class="contact-card-icon"><i class="ri-mail-line" aria-hidden="true"></i></span>
+            <h3>Email</h3>
+          </div>
+          <a href="mailto:ezehrita2000@gmail.com">ezehrita2000@gmail.com</a>
+        </article>
+
+        <article class="contact-card" data-animate>
+          <div>
+            <span class="contact-card-icon"><i class="ri-map-pin-line" aria-hidden="true"></i></span>
+            <h3>Location</h3>
+          </div>
+          <p>Lagos, Nigeria</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-form-section" aria-labelledby="form-title">
+      <aside class="contact-form-note" data-animate>
+        <span class="contact-eyebrow">Private Assistance</span>
+        <h2 id="form-title">Tell us how we can help.</h2>
+        <p>Our team will respond with thoughtful support for your order, gifting plans, or custom jewelry inquiry.</p>
+      </aside>
+
+      <form class="contact-form-card" id="contactForm" novalidate data-animate>
+        <div class="contact-form-grid">
+
+          <div class="contact-field">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+            <span class="contact-error" id="fullNameError"></span>
+          </div>
+
+          <div class="contact-field">
+            <label for="emailAddress">Email Address</label>
+            <input id="emailAddress" name="emailAddress" type="email" autocomplete="email" required>
+            <span class="contact-error" id="emailAddressError"></span>
+          </div>
+
+          <div class="contact-field">
+            <label for="phoneNumber">Phone Number</label>
+            <input id="phoneNumber" name="phoneNumber" type="tel" autocomplete="tel" required>
+            <span class="contact-error" id="phoneNumberError"></span>
+          </div>
+
+          <div class="contact-field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a subject</option>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Order Issue">Order Issue</option>
+              <option value="Custom Request">Custom Request</option>
+            </select>
+            <span class="contact-error" id="subjectError"></span>
+          </div>
+
+          <div class="contact-field contact-field-full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Share the details of your inquiry..." required></textarea>
+            <span class="contact-error" id="messageError"></span>
+          </div>
+
+        </div>
+
+        <button class="contact-submit" id="submitButton" type="submit">Send Message</button>
+        <p class="contact-form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Map -->
+    <section class="contact-section" aria-labelledby="map-title">
+      <div class="contact-section-heading" data-animate>
+        <h2 id="map-title">Find us in Lagos</h2>
+        <p>Visit or connect with Ritz Glamour World from Lagos, Nigeria.</p>
+      </div>
+
+      <div class="contact-map-card" data-animate>
+        <iframe
+          title="Map showing Lagos, Nigeria"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Lagos,%20Nigeria&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Social -->
+    <section class="contact-section contact-social-section" aria-labelledby="social-title">
+      <div class="contact-social-card" data-animate>
+        <h2 id="social-title">Connect with us</h2>
+        <p>Follow our latest drops, styling edits, and customer favorites.</p>
+        <div class="contact-social-links" aria-label="Social media links">
+          <a class="contact-social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="ri-instagram-line" aria-hidden="true"></i>
+          </a>
+          <a class="contact-social-link" href="https://wa.me/2349022777513" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="ri-whatsapp-line" aria-hidden="true"></i>
+          </a>
+          <a class="contact-social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="ri-facebook-circle-line" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="site-footer-inner">
+      <div class="footer-column">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <span><i class="ri-map-pin-2-line"></i> Lagos, Nigeria</span>
+          <a href="https://wa.me/2349022777513"><i class="ri-whatsapp-line"></i> WhatsApp Support</a>
+          <a href="mailto:ezehrita2000@gmail.com"><i class="ri-mail-line"></i> ezehrita2000@gmail.com</a>
+          <span><i class="ri-time-line"></i> Mon – Fri: 8:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="men.html">Men's Collection</a>
+        <a href="women.html">Women's Collection</a>
+        <a href="women.html">New Arrivals</a>
+        <a href="women.html">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="contact.html">FAQ</a>
+        <a href="returns.html">Returns &amp; Exchange</a>
+        <a href="contact.html">Loyalty Coupon</a>
+        <a href="shipping.html">Shipping Info</a>
+      </div>
+      <div class="footer-column">
+        <h3>Account</h3>
+        <a href="account.html">My Account</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="account.html">Wishlist</a>
+        <a href="forgot-password.html">Forgot Password</a>
+      </div>
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">RITZ GLAMOUR<span>WORLD</span></a>
+        <p>Everything glamorous that suits your style. Designed for people who want modern pieces with lasting presence — delivered with care.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ritz Glamour World / ritzglamourworld.com</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile nav + smart header handled site-wide by app.js. */
+
+    /* ─── Contact form validation ─── */
+    const contactForm   = document.getElementById("contactForm");
+    const submitButton  = document.getElementById("submitButton");
+    const formStatus    = document.getElementById("formStatus");
+    const emailPattern  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const setError = (field, msg) => {
+      const el = document.getElementById(`${field.id}Error`);
+      field.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (el) el.textContent = msg;
+    };
+
+    const validateForm = () => {
+      const fields = ["fullName", "emailAddress", "phoneNumber", "subject", "message"]
+        .map(id => document.getElementById(id));
+      let valid = true;
+
+      fields.forEach(f => {
+        if (!f.value.trim()) { setError(f, "This field is required."); valid = false; }
+        else setError(f, "");
+      });
+
+      const email = document.getElementById("emailAddress");
+      if (email.value.trim() && !emailPattern.test(email.value.trim())) {
+        setError(email, "Enter a valid email address.");
+        valid = false;
+      }
+      return valid;
+    };
+
+    contactForm?.addEventListener("submit", async e => {
+      e.preventDefault();
+      formStatus.textContent = "";
+
+      if (!validateForm()) {
+        formStatus.textContent = "Please review the highlighted fields.";
+        formStatus.style.color = "#9d3434";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+
+      try {
+        const data = new FormData(contactForm);
+        const res = await fetch("https://formspree.io/f/xkolwwkk", {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" }
+        });
+
+        if (res.ok) {
+          contactForm.reset();
+          contactForm.querySelectorAll("[aria-invalid]")
+            .forEach(f => f.setAttribute("aria-invalid", "false"));
+          formStatus.style.color = "#2f6b45";
+          formStatus.textContent = "Thank you. Your message has been sent successfully.";
+        } else {
+          throw new Error("Server error");
+        }
+      } catch {
+        formStatus.style.color = "#9d3434";
+        formStatus.textContent = "Something went wrong. Please reach us on WhatsApp instead.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send Message";
+      }
+    });
+
+    contactForm?.querySelectorAll("input, textarea, select").forEach(f => {
+      f.addEventListener("input", () => {
+        if (f.getAttribute("aria-invalid") === "true" && f.value.trim()) setError(f, "");
+      });
+    });
+
+    /* ─── Newsletter ─── */
+    const newsletterForm   = document.getElementById("newsletterForm");
+    const newsletterStatus = document.getElementById("newsletterStatus");
+
+    newsletterForm?.addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail");
+      if (!email.value.trim() || !emailPattern.test(email.value.trim())) {
+        newsletterStatus.textContent = "Please enter a valid email address.";
+        newsletterStatus.style.color = "#9d3434";
+        return;
+      }
+      newsletterForm.reset();
+      newsletterStatus.style.color = "#2f6b45";
+      newsletterStatus.textContent = "You're subscribed. Welcome to Ritz Glamour World.";
+    });
+
+    /* ─── Scroll-reveal ─── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll("[data-animate]").forEach(el => observer.observe(el));
+  </script>
+
+  <!-- SPA cart drawer + checkout slide engine -->
+  <script src="supabase.js"></script>
+  <script src="fly-to-cart.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
